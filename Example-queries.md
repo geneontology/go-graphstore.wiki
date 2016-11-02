@@ -1,3 +1,9 @@
+The GO graphstore includes LEGO annotation models from Noctua as well as traditional GO annotations translated into the LEGO model. The graphstore is a [Blazegraph](https://www.blazegraph.com) RDF triplestore. The graphstore includes multiple named RDF graphs:
+* `http://geneontology.org/rdf/` includes the asserted data
+* `http://geneontology.org/rdf/inferred/` includes statements inferred using [RDFox](http://www.cs.ox.ac.uk/isg/tools/RDFox/) reasoning
+
+Queries can be executed using the [SPARQL](https://www.w3.org/TR/sparql11-query/) query language via the [Blazegraph workbench](http://pan.lbl.gov:8899/blazegraph/). The SPARQL endpoint for programmatic access is [here](http://pan.lbl.gov:8899/blazegraph/sparql). *The access URLs are subject to change*
+
 ## Example SPARQL queries ##
 
 ### GPAD from LEGO ###
