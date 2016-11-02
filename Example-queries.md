@@ -4,7 +4,7 @@ The GO graphstore includes LEGO annotation models from Noctua as well as traditi
 
 Queries can be executed using the [SPARQL](https://www.w3.org/TR/sparql11-query/) query language via the [Blazegraph workbench](http://pan.lbl.gov:8899/blazegraph/). The SPARQL endpoint for programmatic access is `http://pan.lbl.gov:8899/blazegraph/sparql`. *The access URLs are subject to change.*
 
-A somewhat nicer SPARQL tool which can also query the GO graphstore is [YASGUI](http://yasgui.org/short/HJ50je_el).
+A nice SPARQL tool which can also query the GO graphstore is [YASGUI](http://yasgui.org/short/HJ50je_el).
 
 ## Example SPARQL queries ##
 
