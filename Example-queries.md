@@ -160,3 +160,21 @@ OPTIONAL {
 GROUP BY ?pr ?pr_type ?pr_label ?rel_label ?target ?target_type ?target_type_label ?evidence ?evidence_type ?with ?contributor ?date ?source
 LIMIT 1000
 ```
+
+### Number of contributions per annotator, by counting evidence instances ###
+
+```sparql
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?contributor (COUNT(DISTINCT ?evidence) AS ?contributions)
+FROM <http://geneontology.org/rdf/>
+WHERE
+{
+?evidence dc:contributor ?contributor .
+}
+GROUP BY ?contributor
+ORDER BY DESC(?contributions)
+```
