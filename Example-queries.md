@@ -168,11 +168,13 @@ PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX evidence: <http://geneontology.org/lego/evidence>
 
 SELECT ?contributor (COUNT(DISTINCT ?evidence) AS ?contributions)
 FROM <http://geneontology.org/rdf/>
 WHERE
 {
+?axiom evidence: ?evidence .
 ?evidence dc:contributor ?contributor .
 }
 GROUP BY ?contributor
