@@ -1,6 +1,6 @@
-==Example SPARQL queries==
+## Example SPARQL queries ##
 
-=== GPAD from LEGO ===
+### GPAD from LEGO ###
 
 The output is not quite valid GPAD format, but this query is meant to extract GPAD annotation content from inferred relations within LEGO models. The line `VALUES ?pr { <http://model.geneontology.org/57f1b14b00000123/57f1b14b00000125> }` specifies a protein individual from a Noctua model for which to output annotations. This could be replaced by a `VALUES` block specifying the protein type.
 
