@@ -30,6 +30,32 @@ FILTER(?pr_type != owl:NamedIndividual)
 LIMIT 1000
 ```
 
+### All genes annotated to 'signal transducer activity' but not 'signal transduction' ###
+
+```sparql
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX enabled_by: <http://purl.obolibrary.org/obo/RO_0002333>
+PREFIX occurs_in: <http://purl.obolibrary.org/obo/BFO_0000066>
+PREFIX involved_in: <http://purl.obolibrary.org/obo/RO_0002331>
+PREFIX enables: <http://purl.obolibrary.org/obo/RO_0002327>
+PREFIX part_of: <http://purl.obolibrary.org/obo/BFO_0000050>
+PREFIX signal_transducer_activity: <http://purl.obolibrary.org/obo/GO_0004871>
+PREFIX signal_transduction: <http://purl.obolibrary.org/obo/GO_0007165>
+
+SELECT DISTINCT ?pr_type
+FROM <http://geneontology.org/rdf/>
+FROM <http://geneontology.org/rdf/inferred/>
+WHERE
+{
+GRAPH <http://geneontology.org/rdf/> { ?pr rdf:type ?pr_type . }
+FILTER(?pr_type != owl:NamedIndividual)
+?pr enables:/rdf:type signal_transducer_activity: .
+FILTER NOT EXISTS { ?pr involved_in:/rdf:type signal_transduction: . }
+}
+```
+
 ### GPAD from LEGO ###
 
 The output is not quite valid GPAD format, but this query is meant to extract GPAD annotation content from inferred relations within LEGO models. The line `VALUES ?pr { <http://model.geneontology.org/57f1b14b00000123/57f1b14b00000125> }` specifies a gene product individual from a Noctua model for which to output annotations. This could be replaced by a `VALUES` block specifying the protein type.
