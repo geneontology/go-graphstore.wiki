@@ -2,7 +2,7 @@ The GO graphstore includes LEGO annotation models from Noctua as well as traditi
 * `http://geneontology.org/rdf/` includes the asserted data
 * `http://geneontology.org/rdf/inferred/` includes statements inferred using [RDFox](http://www.cs.ox.ac.uk/isg/tools/RDFox/) reasoning
 
-Queries can be executed using the [SPARQL](https://www.w3.org/TR/sparql11-query/) query language via the [Blazegraph workbench](http://pan.lbl.gov:8899/blazegraph/). The SPARQL endpoint for programmatic access is [here](http://pan.lbl.gov:8899/blazegraph/sparql). *The access URLs are subject to change.*
+Queries can be executed using the [SPARQL](https://www.w3.org/TR/sparql11-query/) query language via the [Blazegraph workbench](http://pan.lbl.gov:8899/blazegraph/). The SPARQL endpoint for programmatic access is `http://pan.lbl.gov:8899/blazegraph/sparql`. *The access URLs are subject to change.*
 
 ## Example SPARQL queries ##
 
