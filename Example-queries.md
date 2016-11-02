@@ -28,7 +28,9 @@ SELECT ?pr_type ?pr_label ?rel_label ?target_type ?target_type_label (GROUP_CONC
 FROM <http://geneontology.org/rdf/>
 FROM <http://geneontology.org/rdf/inferred/>
 WHERE {
+# A gene product instance to start from
 VALUES ?pr { <http://model.geneontology.org/57f1b14b00000123/57f1b14b00000125> }
+# Annotation relations between gene product and GO term instance (?target)
 VALUES ?rel { 
     enables:
     involved_in: 
@@ -39,41 +41,66 @@ VALUES ?rel {
     involved_in_negative_regulation_of: 
     involved_in_positive_regulation_of: 
     involved_in_or_involved_in_regulation_of: }
+# The main annotation relation
 ?pr ?rel ?target .
+# Exclude redundant links between gene product and target
 FILTER NOT EXISTS {
     ?pr ?other_rel ?target .
     ?other_rel rdfs:subPropertyOf+ ?rel . 
 }
+# Label for annotation relation
 ?rel rdfs:label ?rel_label .
+# Only get asserted types for the annotation target (for now, until we can exclude redundant types with reasonable performance)
 GRAPH <http://geneontology.org/rdf/> { ?target rdf:type ?target_type . }
+# Label for annotation target class
 ?target_type rdfs:label ?target_type_label .
+# Only get asserted types for the gene product (these will be e.g. gene IDs)
 GRAPH <http://geneontology.org/rdf/> { ?pr rdf:type ?pr_type . }
+# Label for the gene product type
 ?pr_type rdfs:label ?pr_label .
+# Annotation extensions
 OPTIONAL {
+    # Link between annotation target and connected individual
     ?target ?extension_rel ?extension . 
+    # We don't want a link back to the gene product being annotated
     FILTER(?extension != ?pr)
+    # Exclude redundant links target and extension
     FILTER NOT EXISTS {
         ?target ?other_extension_rel ?extension .
         ?other_extension_rel rdfs:subPropertyOf+ ?extension_rel . 
     }
+    # Label for the extension relationship
     ?extension_rel rdfs:label ?extension_rel_label .
+    # Only get asserted types for the extension filler (for now, until we can exclude redundant types with reasonable performance)
     GRAPH <http://geneontology.org/rdf/> { ?extension rdf:type ?extension_type . }
+    # Label for the extension filler type
     ?extension_type rdfs:label ?extension_type_label .
+    # Turn into string which can be grouped with other extensions to one annotation
     BIND (CONCAT(STR(?extension_rel_label), "(", STR(?extension_type_label), ")") AS ?extension_str)
 }
+# Only find GO terms as targets
 FILTER(STRSTARTS(STR(?target_type), "http://purl.obolibrary.org/obo/GO_")) # would be better to do this via isDefinedBy
+# Evidence annotations
 OPTIONAL {
+    # Evidence is attached as an axiom annotation
     ?axiom rdf:type owl:Axiom .
+    # Because the connection between the gene product and the target is typically inferred, 
+    # we are simply taking evidence attached to any edge directly connected to the target instance. 
     { ?axiom owl:annotatedTarget ?target } UNION { ?axiom owl:annotatedSource ?target . }
+    # Link between axiom and evidence
     ?axiom evidence: ?evidence .
+    # Only get asserted types for the evidence
     GRAPH <http://geneontology.org/rdf/> { ?evidence rdf:type ?evidence_type . }
+    # Exclude OWL cruft
     FILTER(?evidence_type != owl:NamedIndividual)
+    # Additional values associtated with the evidence
     ?evidence dc:contributor ?contributor .
     ?evidence dc:date ?date .
     ?evidence dc:source ?source .
     OPTIONAL { ?evidence <http://geneontology.org/lego/evidence-with> ?with }
 }
 }
+# Be sure to have the ?pr instance in the GROUP BY, or else independent annotations will be incorrectly merged
 GROUP BY ?pr ?pr_type ?pr_label ?rel_label ?target_type ?target_type_label ?evidence_type ?with ?contributor ?date ?source
 LIMIT 1000
 ```
