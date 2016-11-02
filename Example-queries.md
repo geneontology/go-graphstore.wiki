@@ -58,7 +58,7 @@ FILTER NOT EXISTS { ?pr involved_in:/rdf:type signal_transduction: . }
 
 ### GPAD from LEGO ###
 
-The output is not quite valid GPAD format, but this query is meant to extract GPAD annotation content from inferred relations within LEGO models. The line `VALUES ?pr { <http://model.geneontology.org/57f1b14b00000123/57f1b14b00000125> }` specifies a gene product individual from a Noctua model for which to output annotations. This could be replaced by a `VALUES` block specifying the protein type.
+The output is not quite valid GPAD format, but this query is meant to extract GPAD annotation content from inferred relations within LEGO models. The line `VALUES ?pr { <http://model.geneontology.org/57f1b14b00000123/57f1b14b00000125> }` specifies a gene product individual from a Noctua model for which to output annotations. This could be replaced by a `VALUES` block specifying the gene product type.
 
 ```sparql
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
