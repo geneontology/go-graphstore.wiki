@@ -120,7 +120,7 @@ OPTIONAL {
     ?target ?extension_rel ?extension . 
     # We don't want a link back to the gene product being annotated
     FILTER(?extension != ?pr)
-    # Exclude redundant links target and extension
+    # Exclude redundant links between target and extension
     FILTER NOT EXISTS {
         ?target ?other_extension_rel ?extension .
         ?other_extension_rel rdfs:subPropertyOf+ ?extension_rel . 
