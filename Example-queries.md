@@ -24,7 +24,7 @@ PREFIX involved_in_negative_regulation_of: <http://purl.obolibrary.org/obo/RO_00
 PREFIX involved_in_positive_regulation_of: <http://purl.obolibrary.org/obo/RO_0002429>
 PREFIX involved_in_or_involved_in_regulation_of: <http://purl.obolibrary.org/obo/RO_0002431>
 
-SELECT ?pr_type ?pr_label ?rel_label ?target_type ?target_type_label (GROUP_CONCAT(DISTINCT ?extension_str ; separator=",") AS ?extensions) ?evidence_type ?with ?contributor ?date ?source
+SELECT DISTINCT ?pr_type ?rel_label ?target_type ?target_type_label (GROUP_CONCAT(DISTINCT ?extension_str ; separator=",") AS ?extensions) ?evidence_type ?with ?contributor ?date ?source
 FROM <http://geneontology.org/rdf/>
 FROM <http://geneontology.org/rdf/inferred/>
 WHERE {
@@ -101,6 +101,6 @@ OPTIONAL {
 }
 }
 # Be sure to have the ?pr instance in the GROUP BY, or else independent annotations will be incorrectly merged
-GROUP BY ?pr ?pr_type ?pr_label ?rel_label ?target_type ?target_type_label ?evidence_type ?with ?contributor ?date ?source
+GROUP BY ?pr ?pr_type ?pr_label ?rel_label ?target ?target_type ?target_type_label ?evidence ?evidence_type ?with ?contributor ?date ?source
 LIMIT 1000
 ```
