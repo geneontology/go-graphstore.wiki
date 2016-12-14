@@ -86,8 +86,10 @@ SELECT DISTINCT ?pr_type ?rel_label ?target_type ?target_type_label (GROUP_CONCA
 FROM <http://geneontology.org/rdf/>
 FROM <http://geneontology.org/rdf/inferred/>
 WHERE {
-# A gene product instance to start from
-VALUES ?pr { <http://model.geneontology.org/57f1b14b00000123/57f1b14b00000125> }
+# Specify the model from which to output annotations (a query against all models is too big)
+?pr rdfs:isDefinedBy <http://model.geneontology.org/584b49fa00000005> .
+# Blazegraph-specific hint to query optimizer
+hint:Prior hint:runFirst true .
 # Annotation relations between gene product and GO term instance (?target)
 VALUES ?rel { 
     enables:
